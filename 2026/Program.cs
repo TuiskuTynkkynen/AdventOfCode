@@ -34,6 +34,11 @@
 
         private static ISolution? GetSolution(uint day)
         {
+            switch (day)
+            {
+                case 1: return new Solutions.Day01();
+            }
+
             return null;
         }
 
