@@ -37,6 +37,7 @@
             switch (day)
             {
                 case 1: return new Solutions.Day01();
+                case 2: return new Solutions.Day02();
             }
 
             return null;
@@ -65,8 +66,8 @@
 
         public void Print(uint day, StreamReader? input)
         {
-            long? example1 = Part1(GetExample());
-            long? example2 = Part2(GetExample());
+            long? example1 = Part1(GetExample(1));
+            long? example2 = Part2(GetExample(2));
 
             Console.WriteLine("Puzzle 1 Example " + (example1.HasValue ? $"= {example1}" : "Not Solved"));
             Console.WriteLine("Puzzle 2 Example " + (example2.HasValue ? $"= {example2}" : "Not Solved"));
