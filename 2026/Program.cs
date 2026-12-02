@@ -60,7 +60,8 @@
         public long? Part1(TextReader input);
         public long? Part2(TextReader input);
 
-        public TextReader GetExample();
+        public TextReader GetExample() { return new StringReader(""); }
+        public TextReader GetExample(uint part) { return GetExample(); }
 
         public void Print(uint day, StreamReader? input)
         {
