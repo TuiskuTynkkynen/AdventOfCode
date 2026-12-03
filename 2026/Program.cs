@@ -34,10 +34,12 @@
 
         private static ISolution? GetSolution(uint day)
         {
-            switch (day)
+            Type? type = typeof(Program).Module
+                .GetType($"AdventOfCode2026.Solutions.Day{day:d2}");
+
+            if (type != null && type.IsAssignableTo(typeof(ISolution)))
             {
-                case 1: return new Solutions.Day01();
-                case 2: return new Solutions.Day02();
+                return (ISolution?)Activator.CreateInstance(type);
             }
 
             return null;
