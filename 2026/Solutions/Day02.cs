@@ -2,7 +2,7 @@
 {
     class Day02 : ISolution
     {
-        public long? Part1(TextReader input)
+        public string Part1(TextReader input)
         {
             char[] waypoints = { 'o', 'y', 'g', 'b', 'v', 'r' };
             
@@ -12,10 +12,11 @@
                 .Prepend(waypoints.IndexOf('r'));
 
             return indices.Zip(indices.Skip(1))
-                .Sum(pair => pair.Second - pair.First + ((pair.Second <= pair.First) ? waypoints.Length : 0));
+                .Sum(pair => pair.Second - pair.First + ((pair.Second <= pair.First) ? waypoints.Length : 0))
+                .ToString();
         }
 
-        public long? Part2(TextReader input)
+        public string Part2(TextReader input)
         {
             char[] waypoints = { 'o', 'y', 'g', 'b', 'v', 'r' };
 
@@ -26,7 +27,8 @@
                 .Prepend(waypoints.IndexOf('r'));
 
             return indices.Zip(indices.Skip(1))
-                .Sum(pair => pair.Second - pair.First + ((pair.Second <= pair.First) ? waypoints.Length : 0));
+                .Sum(pair => pair.Second - pair.First + ((pair.Second <= pair.First) ? waypoints.Length : 0))
+                .ToString();
         }
 
         public TextReader GetExample(uint part)

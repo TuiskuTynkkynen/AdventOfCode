@@ -24,17 +24,18 @@
             return -1;
         }
 
-        public long? Part1(TextReader input)
+        public string Part1(TextReader input)
         {
             return input.ReadToEnd()
                 .Split('\n')
                 .Where(s => !s.IsWhiteSpace())
-                .Sum(MinInstructionCount);
+                .Sum(MinInstructionCount)
+                .ToString();
         }
 
-        public long? Part2(TextReader input)
+        public string Part2(TextReader input)
         {
-            return MinInstructionCount(String.Concat(input.ReadToEnd().Where(c => !Char.IsWhiteSpace(c))));
+            return MinInstructionCount(String.Concat(input.ReadToEnd().Where(c => !Char.IsWhiteSpace(c)))).ToString();
         }
 
         public TextReader GetExample(uint part)

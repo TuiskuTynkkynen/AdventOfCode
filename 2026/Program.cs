@@ -60,19 +60,19 @@
 
     public interface ISolution
     {
-        public long? Part1(TextReader input);
-        public long? Part2(TextReader input);
+        public string Part1(TextReader input);
+        public string Part2(TextReader input);
 
         public TextReader GetExample() { return new StringReader(""); }
         public TextReader GetExample(uint part) { return GetExample(); }
 
         public void Print(uint day, StreamReader? input)
         {
-            long? example1 = Part1(GetExample(1));
-            long? example2 = Part2(GetExample(2));
+            string example1 = Part1(GetExample(1));
+            string example2 = Part2(GetExample(2));
 
-            Console.WriteLine("Puzzle 1 Example " + (example1.HasValue ? $"= {example1}" : "Not Solved"));
-            Console.WriteLine("Puzzle 2 Example " + (example2.HasValue ? $"= {example2}" : "Not Solved"));
+            Console.WriteLine("Puzzle 1 Example " + (example1 != null ? $"= {example1}" : "Not Solved"));
+            Console.WriteLine("Puzzle 2 Example " + (example2 != null ? $"= {example2}" : "Not Solved"));
             Console.WriteLine();
 
             if (input == null)
@@ -81,12 +81,12 @@
                 return;
             }
 
-            long? part1 = Part1(input);
+            string part1 = Part1(input);
             input.BaseStream.Position = 0;
-            long? part2 = Part2(input);
+            string part2 = Part2(input);
 
-            Console.WriteLine("Puzzle 1 " + (part1.HasValue ? $"= {part1}" : "Not Solved"));
-            Console.WriteLine("Puzzle 2 " + (part2.HasValue ? $"= {part2}" : "Not Solved"));
+            Console.WriteLine("Puzzle 1 " + (part1 != null ? $"= {part1}" : "Not Solved"));
+            Console.WriteLine("Puzzle 2 " + (part2 != null ? $"= {part2}" : "Not Solved"));
         }
     }
 }

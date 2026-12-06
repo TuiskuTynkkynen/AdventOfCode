@@ -2,7 +2,7 @@
 {
     class Day03 : ISolution
     {
-        public long? Part1(TextReader input)
+        public string Part1(TextReader input)
         {
             string[] lines = [.. input.ReadToEnd().Split('\n').Where(s => !s.IsWhiteSpace())];
 
@@ -18,10 +18,10 @@
                     .Sum();
             }
 
-            return sum;
+            return sum.ToString();
         }
 
-        public long? Part2(TextReader input)
+        public string Part2(TextReader input)
         {
             string[] lines = [.. input.ReadToEnd().Split('\n').Where(s => !s.IsWhiteSpace())];
             List<(int x, int y)> positions = [..
@@ -39,7 +39,7 @@
                     && lines[b.y + dY][b.x + dX] == '#' && lines[a.y + dY][a.x + dX] == '#');
             }
 
-            return sum;
+            return sum.ToString();
         }
 
         public TextReader GetExample(uint part)

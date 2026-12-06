@@ -2,7 +2,7 @@
 {
     class Day01 : ISolution
     {
-        public long? Part1(TextReader input)
+        public string Part1(TextReader input)
         {
             var ids = input.ReadToEnd()
                 .Split('\n')
@@ -13,10 +13,11 @@
                 .CountBy(id => id)
                 .OrderByDescending(value => value.Value)
                 .Take(3)
-                .Aggregate(1, (acc, v) => acc * v.Key);
+                .Aggregate(1, (acc, v) => acc * v.Key)
+                .ToString();
         }
 
-        public long? Part2(TextReader input)
+        public string Part2(TextReader input)
         {
             var ids = input.ReadToEnd()
                 .Split('\n')
@@ -27,7 +28,8 @@
                 .CountBy(id => id)
                 .OrderBy(value => value.Value)
                 .Take(3)
-                .Aggregate(1, (acc, v) => acc * v.Key);
+                .Aggregate(1, (acc, v) => acc * v.Key)
+                .ToString();
         }
 
         public TextReader GetExample()

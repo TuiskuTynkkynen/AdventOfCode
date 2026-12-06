@@ -14,7 +14,7 @@ namespace AdventOfCode2026.Solutions
                    .ToArray();
         }
 
-        public long? Part1(TextReader input)
+        public string Part1(TextReader input)
         {
             Operation[] operations = [.. input.ReadToEnd()
                 .Split(['[', ']'])
@@ -29,10 +29,10 @@ namespace AdventOfCode2026.Solutions
                 results.UnionWith(next);
             }
 
-            return results.Sum();
+            return results.Sum().ToString();
         }
 
-        public long? Part2(TextReader input)
+        public string Part2(TextReader input)
         {
             Operation[] operations = [.. input.ReadToEnd()
                 .Split(['[', ']'])
@@ -47,7 +47,7 @@ namespace AdventOfCode2026.Solutions
                 results.UnionWith(next);
             }
 
-            return results.Sum();
+            return results.Sum().ToString();
         }
 
         public TextReader GetExample(uint part)
